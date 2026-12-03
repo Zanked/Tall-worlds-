@@ -28,4 +28,10 @@ public abstract class MixinWorld {
     private int tallworld$actual(int original) {
         return TallWorldHooks.maxHeight((World) (Object) this);
     }
+
+    /** isAreaLoaded(xs, ys, zs, xe, ye, ze, allowEmpty): yStart >= 256 */
+    @ModifyConstant(method = "isAreaLoaded(IIIIIIZ)Z", constant = @Constant(intValue = 256), require = 0)
+    private int tallworld$areaLoaded(int original) {
+        return TallWorldHooks.maxHeight((World) (Object) this);
+    }
 }

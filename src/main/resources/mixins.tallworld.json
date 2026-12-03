@@ -10,6 +10,7 @@
     "MixinAnvilChunkLoader",
     "MixinWorld",
     "MixinWorldProvider",
+    "MixinMinecraftServer",
     "MixinSPacketChunkData",
     "IPlayerChunkMapInvoker",
     "MixinPlayerChunkMapEntry"
