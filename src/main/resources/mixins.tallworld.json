@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tallworld.mixin",
+  "refmap": "mixins.tallworld.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "MixinChunk",
+    "MixinChunkPrimer",
+    "MixinAnvilChunkLoader",
+    "MixinWorld",
+    "MixinWorldProvider",
+    "MixinSPacketChunkData",
+    "IPlayerChunkMapInvoker",
+    "MixinPlayerChunkMapEntry"
+  ],
+  "client": [
+    "MixinNetHandlerPlayClient",
+    "MixinViewFrustum",
+    "MixinRenderGlobal",
+    "MixinChunkCache"
+  ]
+}
