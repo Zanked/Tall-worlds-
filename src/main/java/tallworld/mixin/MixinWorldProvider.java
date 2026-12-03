@@ -9,12 +9,12 @@ import tallworld.TallWorldHooks;
 @Mixin(WorldProvider.class)
 public abstract class MixinWorldProvider {
 
-    @ModifyConstant(method = "getHeight", constant = @Constant(intValue = 256), require = 0)
+    @ModifyConstant(method = "getHeight", constant = @Constant(intValue = 256), require = 0, remap = false)
     private int tallworld$height(int original) {
         return TallWorldHooks.maxHeight(((WorldProvider) (Object) this).getDimension());
     }
 
-    @ModifyConstant(method = "getActualHeight", constant = @Constant(intValue = 256), require = 0)
+    @ModifyConstant(method = "getActualHeight", constant = @Constant(intValue = 256), require = 0, remap = false)
     private int tallworld$actual(int original) {
         return TallWorldHooks.maxHeight(((WorldProvider) (Object) this).getDimension());
     }
