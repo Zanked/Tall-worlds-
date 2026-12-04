@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "connectedtex",
+    "name": "Connected Textures",
+    "description": "OptiFine-format connected textures (ctm, ctm_compact, horizontal, vertical, fixed, random, repeat) for chosen mods. Needs MixinBooter.",
+    "version": "0.1.0",
+    "mcversion": "1.12.2",
+    "authorList": [],
+    "dependencies": ["mixinbooter"]
+  }
+]

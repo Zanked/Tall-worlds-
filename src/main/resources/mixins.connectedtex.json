@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "connectedtex.mixin",
+  "refmap": "mixins.connectedtex.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [],
+  "client": [
+    "MixinBlockModelRenderer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
