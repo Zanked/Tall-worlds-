@@ -39,7 +39,7 @@ public class CtmSprite extends TextureAtlasSprite {
                         Function<ResourceLocation, TextureAtlasSprite> textureGetter) {
         try {
             BufferedImage img = image != null ? image : ImageIO.read(new ByteArrayInputStream(png));
-            if (img == null) return false;
+            if (img == null) return true;     // true = не клеить в атлас
             int w = img.getWidth();
             int h = img.getHeight();
             if (h > w && h % w == 0) h = w;          // анимированная полоса: берём первый кадр
@@ -50,9 +50,9 @@ public class CtmSprite extends TextureAtlasSprite {
             int[][] data = new int[Minecraft.getMinecraft().gameSettings.mipmapLevels + 1][];
             data[0] = pixels;
             this.framesTextureData.add(data);
-            return true;                              // true = спрайт нужно вклеить в атлас
+            return false;                             // Forge 1.12: false = данные загружены, спрайт клеится в атлас
         } catch (IOException e) {
-            return false;
+            return true;
         }
     }
 }
