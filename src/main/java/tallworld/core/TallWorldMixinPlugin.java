@@ -24,6 +24,7 @@ public class TallWorldMixinPlugin implements IMixinConfigPlugin {
     @Override public String getRefMapperConfig() { return null; }
     @Override public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (SODIUM && mixinClassName.endsWith("MixinRenderGlobal")) return false;
+        if (mixinClassName.endsWith("MixinChunkPrimerGround") && present("org.dimdev.jeid.mixin.core.MixinChunkPrimer")) return false;
         return true;
     }
     @Override public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}

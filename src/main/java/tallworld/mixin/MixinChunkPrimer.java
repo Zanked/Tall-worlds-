@@ -26,17 +26,4 @@ public abstract class MixinChunkPrimer {
     private static int tallworld$shiftZ(int original) {
         return 9;
     }
-
-    // findGroundBlockIdx: (x<<12 | z<<8) + 256 - 1, цикл с 255 вниз
-    @ModifyConstant(method = "findGroundBlockIdx", constant = @Constant(intValue = 12), require = 0)
-    private int tallworld$gShiftX(int original) { return 13; }
-
-    @ModifyConstant(method = "findGroundBlockIdx", constant = @Constant(intValue = 8), require = 0)
-    private int tallworld$gShiftZ(int original) { return 9; }
-
-    @ModifyConstant(method = "findGroundBlockIdx", constant = @Constant(intValue = 256), require = 0)
-    private int tallworld$gHeight(int original) { return 512; }
-
-    @ModifyConstant(method = "findGroundBlockIdx", constant = @Constant(intValue = 255), require = 0)
-    private int tallworld$gTop(int original) { return 511; }
 }

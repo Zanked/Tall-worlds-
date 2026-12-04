@@ -8,6 +8,7 @@
   "mixins": [
     "MixinChunk",
     "MixinChunkPrimer",
+    "MixinChunkPrimerGround",
     "MixinAnvilChunkLoader",
     "MixinWorld",
     "MixinWorldProvider",
