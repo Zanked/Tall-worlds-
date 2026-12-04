@@ -23,7 +23,6 @@ import net.minecraft.client.resources.IResourcePack;
 import net.minecraft.client.resources.ResourcePackRepository;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ModContainer;
-import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -74,12 +73,17 @@ final class PackScanner {
     private static File fileOf(IResourcePack pack) {
         if (!(pack instanceof AbstractResourcePack)) return null;
         try {
-            return ReflectionHelper.getPrivateValue(AbstractResourcePack.class, (AbstractResourcePack) pack,
-                    "field_110597_b", "resourcePackFile");
+            for (java.lang.reflect.Field fl : AbstractResourcePack.class.getDeclaredFields()) {
+                if (fl.getType() == File.class && !java.lang.reflect.Modifier.isStatic(fl.getModifiers())) {
+                    fl.setAccessible(true);
+                    File f = (File) fl.get(pack);
+                    if (f != null) return f;
+                }
+            }
         } catch (Throwable t) {
             LOG.warn("cannot read pack file of {}: {}", pack.getPackName(), t.toString());
-            return null;
         }
+        return null;
     }
 
     private static void readZip(File f, Map<String, byte[]> out) throws IOException {
